@@ -1,0 +1,20 @@
+# 编译与构建产物
+**/bin/
+**/obj/
+
+# IDE 与编辑器配置
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# 发布包与临时文件
+publish/
+*.log
+*.tmp
+
+# Windows 系统缩略图与桌面缓存
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,16 @@
+# 默认自动处理文本换行符
+* text=auto
+
+# Windows / .NET 相关文件保持 CRLF
+*.cs text eol=crlf
+*.csproj text eol=crlf
+*.manifest text eol=crlf
+
+# 脚本与文档保持 LF
+*.js text eol=lf
+*.md text eol=lf
+
+# 二进制资源
+*.ico binary
+*.exe binary
+*.dll binary

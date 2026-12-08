@@ -1,0 +1,56 @@
+name: Build SpotifyQuickLike
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish Release (win-x64 single-file)
+        run: |
+          dotnet publish src/SpotifyQuickLike/SpotifyQuickLike.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained false `
+            -o ./dist
+
+      - name: Copy userscript to dist
+        run: Copy-Item userscript/spotify-quick-like.user.js ./dist/
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpotifyQuickLike-win-x64
+          path: |
+            dist/SpotifyQuickLike.exe
+            dist/spotify-quick-like.user.js
+
+      - name: Create GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/SpotifyQuickLike.exe
+            dist/spotify-quick-like.user.js
